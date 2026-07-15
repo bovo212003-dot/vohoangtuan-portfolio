@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%A1%3C/text%3E%3C/svg%3E" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#05050c" />
+    <meta name="description" content="Vo Hoang Tuan — Creative Frontend Developer. Immersive, animated & 3D web experiences." />
+    <title>Võ Hoàng Tuấn — Creative Developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- ===== PRELOADER ===== -->
+    <div class="preloader" id="preloader">
+      <div class="preloader__inner">
+        <div class="preloader__name">VÕ HOÀNG TUẤN</div>
+        <div class="preloader__bar"><span id="preloaderFill"></span></div>
+        <div class="preloader__meta">
+          <span>LOADING EXPERIENCE</span>
+          <span id="preloaderPct">0%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== CUSTOM CURSOR ===== -->
+    <div class="cursor" id="cursor"><span class="cursor__label"></span></div>
+    <div class="cursor-dot" id="cursorDot"></div>
+
+    <!-- ===== FILM GRAIN + SCANLINES ===== -->
+    <div class="grain" aria-hidden="true"></div>
+    <div class="scanlines" aria-hidden="true"></div>
+
+    <!-- ===== 3D CANVAS ===== -->
+    <canvas id="webgl" class="webgl"></canvas>
+    <div class="hero-glow" aria-hidden="true"></div>
+
+    <!-- ===== NAV ===== -->
+    <header class="nav" id="nav">
+      <a href="#hero" class="nav__logo" data-cursor="View">
+        <span class="nav__logo-mark">⚡</span> VHT<span class="nav__logo-reg">®</span>
+      </a>
+      <nav class="nav__links">
+        <a href="#about" class="nav__link"><span>About</span></a>
+        <a href="#skills" class="nav__link"><span>Skills</span></a>
+        <a href="#work" class="nav__link"><span>Work</span></a>
+        <a href="#contact" class="nav__link"><span>Contact</span></a>
+      </nav>
+      <a href="#contact" class="nav__cta magnetic" data-cursor="Say hi">
+        <span class="nav__cta-dot"></span> Let's talk
+      </a>
+      <button class="nav__burger" id="burger" aria-label="Menu"><span></span><span></span></button>
+    </header>
+
+    <!-- mobile menu -->
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#work">Work</a>
+      <a href="#contact">Contact</a>
+    </div>
+
+    <main data-scroll-container>
+      <!-- ===== HERO ===== -->
+      <section class="hero" id="hero">
+        <div class="hero__side hero__side--left">
+          <span class="vtext">SCROLL TO EXPLORE</span>
+        </div>
+        <div class="hero__side hero__side--right">
+          <span class="vtext status"><i class="pulse"></i> AVAILABLE FOR WORK · 2026</span>
+        </div>
+
+        <div class="hero__content">
+          <p class="hero__eyebrow reveal-line"><span>Hello, I'm Võ Hoàng Tuấn</span></p>
+          <h1 class="hero__title">
+            <span class="line"><span class="word outline" data-split>Developer</span></span>
+          </h1>
+          <p class="hero__sub reveal-line">
+            <span>I craft immersive, animated &amp; 3D experiences for the modern web —
+            where design, motion and code collide.</span>
+          </p>
+          <div class="hero__actions">
+            <a href="#work" class="btn btn--primary magnetic" data-cursor="Explore">
+              <span>View Selected Work</span>
+              <svg viewBox="0 0 24 24" class="btn__arrow"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+            </a>
+            <a href="#contact" class="btn btn--ghost magnetic" data-cursor="Reach out">
+              <span>Get in touch</span>
+            </a>
+          </div>
+          <ul class="hero__socials">
+            <li><a href="https://github.com/" target="_blank" rel="noreferrer" aria-label="GitHub" data-cursor="GitHub">GH</a></li>
+            <li><a href="https://linkedin.com/" target="_blank" rel="noreferrer" aria-label="LinkedIn" data-cursor="LinkedIn">IN</a></li>
+            <li><a href="https://x.com/" target="_blank" rel="noreferrer" aria-label="X" data-cursor="X">X</a></li>
+            <li><a href="https://dribbble.com/" target="_blank" rel="noreferrer" aria-label="Dribbble" data-cursor="Dribbble">DR</a></li>
+          </ul>
+        </div>
+
+        <a href="#about" class="hero__scroll" aria-label="Scroll down">
+          <span class="hero__scroll-dot"></span>
+        </a>
+      </section>
+
+      <!-- ===== MARQUEE ===== -->
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <span>Creative Development</span><i>✳</i>
+          <span>3D / WebGL</span><i>✳</i>
+          <span>Motion Design</span><i>✳</i>
+          <span>Interaction</span><i>✳</i>
+          <span>Frontend Engineering</span><i>✳</i>
+          <span>Creative Development</span><i>✳</i>
+          <span>3D / WebGL</span><i>✳</i>
+          <span>Motion Design</span><i>✳</i>
+          <span>Interaction</span><i>✳</i>
+          <span>Frontend Engineering</span><i>✳</i>
+        </div>
+      </div>
+
+      <!-- ===== ABOUT ===== -->
+      <section class="about section" id="about">
+        <div class="section__head">
+          <span class="section__index">01</span>
+          <span class="section__label">/ About</span>
+        </div>
+        <div class="about__grid">
+          <h2 class="about__title reveal-words" data-splt>
+            Turning bold ideas into living, breathing interfaces.
+          </h2>
+          <div class="about__body">
+            <p class="reveal-fade">
+              I'm a creative frontend developer based in Vietnam, obsessed with the
+              space between design and engineering. I build fast, tactile websites with
+              real-time 3D, fluid motion and thoughtful micro-interactions.
+            </p>
+            <p class="reveal-fade">
+              From concept to pixel-perfect launch, I bring the polish of a designer and
+              the rigor of an engineer — using tools like Three.js, WebGL and GSAP to make
+              the web feel alive.
+            </p>
+            <div class="about__stats">
+              <div class="stat"><b data-count="4" data-suffix="+">0</b><span>Years crafting</span></div>
+              <div class="stat"><b data-count="38" data-suffix="+">0</b><span>Projects shipped</span></div>
+              <div class="stat"><b data-count="19" data-suffix="">0</b><span>Happy clients</span></div>
+              <div class="stat"><b data-count="7" data-suffix="">0</b><span>Awards &amp; noms</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SKILLS ===== -->
+      <section class="skills section" id="skills">
+        <div class="section__head">
+          <span class="section__index">02</span>
+          <span class="section__label">/ Toolkit</span>
+        </div>
+        <h2 class="skills__title reveal-words" data-splt>The stack I build with</h2>
+        <div class="skills__grid">
+          <article class="skill-card" data-tilt>
+            <div class="skill-card__top"><span class="skill-card__no">01</span><span class="skill-card__cat">Frontend</span></div>
+            <h3>Interfaces &amp; Systems</h3>
+            <ul class="tags">
+              <li>JavaScript</li><li>TypeScript</li><li>React</li><li>HTML5</li><li>CSS / Sass</li><li>Tailwind</li>
+            </ul>
+          </article>
+          <article class="skill-card" data-tilt>
+            <div class="skill-card__top"><span class="skill-card__no">02</span><span class="skill-card__cat">Creative</span></div>
+            <h3>3D &amp; Motion</h3>
+            <ul class="tags">
+              <li>Three.js</li><li>WebGL / GLSL</li><li>GSAP</li><li>Lenis</li><li>Framer Motion</li><li>Blender</li>
+            </ul>
+          </article>
+          <article class="skill-card" data-tilt>
+            <div class="skill-card__top"><span class="skill-card__no">03</span><span class="skill-card__cat">Tooling</span></div>
+            <h3>Build &amp; Ship</h3>
+            <ul class="tags">
+              <li>Vite</li><li>Node.js</li><li>Git</li><li>Figma</li><li>Vercel</li><li>Webpack</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===== WORK ===== -->
+      <section class="work section" id="work">
+        <div class="section__head">
+          <span class="section__index">03</span>
+          <span class="section__label">/ Selected Work</span>
+        </div>
+        <h2 class="work__title reveal-words" data-splt>Recent projects</h2>
+        <div class="work__list">
+          <article class="project" data-accent="#a855f7">
+            <div class="project__meta"><span class="project__no">01</span><span class="project__year">2026</span></div>
+            <a href="#" class="project__main" data-cursor="Open">
+              <h3 class="project__name">Neon Commerce</h3>
+              <p class="project__desc">A 3D product configurator with real-time materials and buttery scroll storytelling.</p>
+            </a>
+            <ul class="project__tags"><li>Three.js</li><li>React</li><li>GSAP</li></ul>
+            <svg class="project__arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>
+          </article>
+
+          <article class="project" data-accent="#22d3ee">
+            <div class="project__meta"><span class="project__no">02</span><span class="project__year">2025</span></div>
+            <a href="#" class="project__main" data-cursor="Open">
+              <h3 class="project__name">Motion Lab</h3>
+              <p class="project__desc">An interactive playground of WebGL shaders, particles and generative motion.</p>
+            </a>
+            <ul class="project__tags"><li>WebGL</li><li>GLSL</li><li>Canvas</li></ul>
+            <svg class="project__arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>
+          </article>
+
+          <article class="project" data-accent="#ec4899">
+            <div class="project__meta"><span class="project__no">03</span><span class="project__year">2025</span></div>
+            <a href="#" class="project__main" data-cursor="Open">
+              <h3 class="project__name">Ekko — This Site</h3>
+              <p class="project__desc">A neon portfolio driven by a rigged 3D character, bloom &amp; scroll-linked camera.</p>
+            </a>
+            <ul class="project__tags"><li>Three.js</li><li>Bloom</li><li>Lenis</li></ul>
+            <svg class="project__arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>
+          </article>
+
+          <article class="project" data-accent="#38bdf8">
+            <div class="project__meta"><span class="project__no">04</span><span class="project__year">2024</span></div>
+            <a href="#" class="project__main" data-cursor="Open">
+              <h3 class="project__name">Pulse Dashboard</h3>
+              <p class="project__desc">A data-viz dashboard with animated charts and a live, glowing command center UI.</p>
+            </a>
+            <ul class="project__tags"><li>TypeScript</li><li>D3</li><li>Motion</li></ul>
+            <svg class="project__arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===== CONTACT ===== -->
+      <section class="contact section" id="contact">
+        <div class="section__head">
+          <span class="section__index">04</span>
+          <span class="section__label">/ Contact</span>
+        </div>
+        <p class="contact__eyebrow reveal-line"><span>Have a project in mind?</span></p>
+        <h2 class="contact__title">
+          <span class="line"><span class="word" data-split>LET'S</span></span>
+          <span class="line"><span class="word outline" data-split>CREATE</span></span>
+        </h2>
+        <a href="mailto:bovo212003@gmail.com" class="contact__mail magnetic" data-cursor="Copy">
+          bovo212003@gmail.com
+        </a>
+        <ul class="contact__socials">
+          <li><a href="https://github.com/" target="_blank" rel="noreferrer">GitHub</a></li>
+          <li><a href="https://linkedin.com/" target="_blank" rel="noreferrer">LinkedIn</a></li>
+          <li><a href="https://x.com/" target="_blank" rel="noreferrer">Twitter / X</a></li>
+          <li><a href="https://dribbble.com/" target="_blank" rel="noreferrer">Dribbble</a></li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>© 2026 Võ Hoàng Tuấn</span>
+      <span class="footer__mid">Designed &amp; built with Three.js + GSAP</span>
+      <button class="footer__top" id="toTop" data-cursor="Top">Back to top ↑</button>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
